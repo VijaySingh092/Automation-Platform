@@ -16,11 +16,15 @@ import {
 import { getIdToken, signInWithPopup } from "firebase/auth";
 import { auth, googleProvider } from "@/firebase";
 import { login } from "@/features/auth";
+import { useDispatch } from "react-redux";
+import { setUserData } from "@/redux/userSlice";
 
 export function LoginForm({
   className,
   ...props
 }) {
+
+    const dispatch = useDispatch()  // used to send actions to the Redux store to update the application state.
 
     //  function executes when the user clicks the Google Login button
     const handleGoogleLogin=async()=>{
@@ -40,8 +44,9 @@ export function LoginForm({
         // - getIdToken() is a Firebase User method.
         // - It returns a Promise containing a Firebase ID token
         const token = await result.user.getIdToken()
-        const data = await login(token)  // call the login function and pass firebase token in it
+        const data = await login(token)  // call the login function and pass firebase token in it and returns user data
         console.log(data)
+        dispatch(setUserData(data)) // sends the backend login response to the Redux store, where the reducer updates the global user state with that data
       }catch(err){
         console.log(err)
       }
@@ -64,7 +69,7 @@ export function LoginForm({
                 onClick={handleGoogleLogin}
                  variant="outline" 
                  type="button" 
-                 className="h-12 w-full gap-3 rounded-xl border-white/15 bg-white/[0.04] text-sm font-medium text-white transition hover:border-violet-400/50 hover:bg-white/[0.08] hover:text-white">
+                 className="h-12 w-full gap-3 rounded-xl border-white/15 bg-white/4 text-sm font-medium text-white transition hover:border-violet-400/50 hover:bg-white/8 hover:text-white">
                   
                   <FcGoogle />
                   Login with Google
