@@ -21,7 +21,7 @@ const Login = () => {
                 AutoNex
             </p>
         </div>
-        <div className='rounded-3xl border border-white/10 bg-white/[0.04] p-6 shadow-[0_20px_60px_rgba(0,0,0,0.3.5),insert_0_1px_0_rgba(255,255,255,0.06)] backdrop-blur-xl sm:p-9'>
+        <div className='rounded-3xl border border-white/10 bg-white/4 p-6 shadow-[0_20px_60px_rgba(0,0,0,0.3.5),insert_0_1px_0_rgba(255,255,255,0.06)] backdrop-blur-xl sm:p-9'>
             <LoginForm/>
         </div>
       </div>
