@@ -1,9 +1,10 @@
 import React, { useEffect } from 'react'
-import { BrowserRouter, Routes, Route } from 'react-router-dom'
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
 import Login from './pages/Login'
 import { me } from './features/auth'
-import { useDispatch } from 'react-redux'
+import { useDispatch, useSelector } from 'react-redux'
 import { setUserData } from './redux/userSlice'
+import Home from './pages/Home'
 
 const App = () => {
   const dispatch = useDispatch()  // send actions to the store
@@ -19,11 +20,16 @@ const App = () => {
     }
     fetch()
   },[])
+
+  const {userData} = useSelector(state=>state.user)  // accesses the userData property from the user state stored in Redux
+
   return (
     <>
      <BrowserRouter>
      <Routes>
-    <Route path='/login' element={<Login/>}/>
+      {/* If the user is already logged in, show Home; otherwise, show Login. */}
+    <Route path='/login' element={userData ? <Navigate to={"/"}/>:<Login/>}/> 
+    <Route path='/' element={userData ?<Home/> :<Navigate to={"/login"}/>}/> 
      </Routes>
      </BrowserRouter>
     </>
