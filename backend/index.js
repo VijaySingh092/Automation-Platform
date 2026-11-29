@@ -5,6 +5,7 @@ dotenv.config()
 import cors from "cors"
 import cookieParser from 'cookie-parser'
 import authRouter from './routes/auth.route.js'
+import agentRouter from './routes/agent.route.js'
 
 const app = express()
 const port = process.env.PORT || 5000
@@ -19,7 +20,7 @@ app.use(cors({
 }))
 
 app.use("/api/auth",authRouter)  // Registering authentication routes
-
+app.use("/api/agent",agentRouter)
 app.listen(port, ()=>{
     connectDb()
     console.log(`server is running on port : ${port}`)
