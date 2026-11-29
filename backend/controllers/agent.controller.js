@@ -1,4 +1,4 @@
-import Agent from "../models/agent.model"
+import Agent from "../models/agent.model.js"
 
 // create agent controller
 export const createAgent = async (req,res)=>{

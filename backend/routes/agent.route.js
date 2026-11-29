@@ -4,9 +4,9 @@ import { createAgent, deleteAgent, getAgentById, getAllAgent } from "../controll
 
 const agentRouter = express.Router()  // creates a new Express Router object (instance) and stores its reference in the variable authRouter
 
-authRouter.post("/",protect,createAgent)
-authRouter.get("/all",protect,getAllAgent)
-authRouter.get("/:id",protect,getAgentById)
-authRouter.delete("/:id",protect, deleteAgent)
+agentRouter.post("/",protect,createAgent)
+agentRouter.get("/all",protect,getAllAgent)
+agentRouter.get("/:id",protect,getAgentById)
+agentRouter.delete("/:id",protect, deleteAgent)
 
 export default agentRouter
