@@ -4,7 +4,7 @@ import api from "@/api"  // import the Axios instance
 
 export const createAgent = async ({name, knowledgeBase,instructions, tools})=>{
     try{
-        const {data} = await api.post("/api/auth/login",{name, knowledgeBase,instructions, tools})  
+        const {data} = await api.post("/api/agent",{name, knowledgeBase,instructions, tools})  
         console.log(data)
         return data // returns the backend response
     }catch(error){
